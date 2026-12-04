@@ -3,7 +3,7 @@ export const siteConfig = {
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? null,
   title: "Data Science & AI researcher in training",
   description:
-    "Academic and research portfolio of Aymane Chellak, a final-year engineering student in Data Science and Computer Science.",
+    "Personal portfolio of Aymane Chellak, a final-year engineering student in Data Science and Computer Science preparing for doctoral research in Artificial Intelligence.",
   navigation: [
     { href: "/", label: "Home" },
     { href: "/research", label: "Research" },

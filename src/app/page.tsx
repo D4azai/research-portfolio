@@ -13,7 +13,7 @@ export default function HomePage() {
     <div className="home-shell">
       <section className="hero" aria-labelledby="hero-title">
         <div>
-          <p className="hero__eyebrow">Academic & research portfolio / 2026</p>
+          <p className="hero__eyebrow">Personal portfolio / 2026</p>
           <h1 id="hero-title" className="hero__title">
             Aymane
             <br />

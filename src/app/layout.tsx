@@ -62,7 +62,7 @@ export default function RootLayout({
               </span>
             </div>
             <span className="site-footer__descriptor">
-              Academic portfolio / AI research
+              Personal portfolio / AI research
             </span>
             <nav className="site-footer__nav" aria-label="Footer navigation">
               {siteConfig.navigation.map((item) => (
