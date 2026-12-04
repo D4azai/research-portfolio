@@ -24,8 +24,8 @@ export const siteConfig = {
   contact: {
     email: "aymane.chellak@outlook.fr",
     location: "Morocco",
-    availability:
-      "Open to PhD positions and research internships starting in 2027.",
+    invitation:
+      "I welcome research collaborations, academic enquiries, and doctoral opportunities beginning in 2027.",
   },
   documents: {
     cvPdf: null,

@@ -2647,3 +2647,112 @@ body {
     gap: 14px;
   }
 }
+
+.profile-links {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+}
+
+.profile-links__social {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.profile-links__icon {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: var(--muted);
+  transition:
+    color 180ms ease,
+    transform 180ms ease;
+}
+
+.profile-links__icon svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.profile-links__icon:hover,
+.profile-links__icon:focus-visible {
+  color: var(--ink);
+  transform: translateY(-2px);
+}
+
+.profile-links__rule {
+  width: 1px;
+  height: 20px;
+  background: var(--line);
+}
+
+.profile-links__cv {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.profile-links__cv:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.home-contact {
+  padding-top: 72px;
+  padding-bottom: 76px;
+}
+
+.home-contact .section-heading {
+  margin-bottom: 24px;
+}
+
+.home-contact__invitation {
+  max-width: 570px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.home-contact__email {
+  display: inline-block;
+  margin-top: 18px;
+  color: var(--ink);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
+  letter-spacing: -0.04em;
+  text-decoration-color: var(--line);
+  text-underline-offset: 6px;
+  transition: text-decoration-color 180ms ease;
+}
+
+.home-contact__email:hover {
+  text-decoration-color: var(--ink);
+}
+
+@media (max-width: 760px) {
+  .profile-links {
+    gap: 14px;
+  }
+
+  .profile-links__social {
+    gap: 12px;
+  }
+
+  .home-contact {
+    padding-top: 58px;
+    padding-bottom: 62px;
+  }
+}

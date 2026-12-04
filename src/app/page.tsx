@@ -150,14 +150,19 @@ export default function HomePage() {
       >
         <SectionHeading
           index="05 / Contact"
-          title="Contact and academic profiles"
+          title="Contact"
           intro="For research conversations, collaboration, or future doctoral opportunities, email is the most direct way to reach me."
         />
         <div id="contact-title">
-          <p className="home-contact__availability">
-            {siteConfig.contact.availability}
+          <p className="home-contact__invitation">
+            {siteConfig.contact.invitation}
           </p>
-          <AcademicLinks includeEmail includeSocial />
+          <a
+            className="home-contact__email"
+            href={`mailto:${siteConfig.contact.email}`}
+          >
+            {siteConfig.contact.email}
+          </a>
         </div>
       </section>
     </div>
