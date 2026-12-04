@@ -33,7 +33,11 @@ export default function RootLayout({
     jobTitle: "Data Science and Computer Science engineering student",
     description: siteConfig.description,
     ...(siteConfig.siteUrl ? { url: siteConfig.siteUrl } : {}),
-    sameAs: [siteConfig.links.github, siteConfig.links.studio].filter(Boolean),
+    sameAs: [
+      siteConfig.links.github,
+      siteConfig.links.scholar,
+      siteConfig.links.studio,
+    ].filter(Boolean),
   };
 
   return (

@@ -16,7 +16,7 @@ export const siteConfig = {
   links: {
     github: "https://github.com/D4azai",
     linkedin: null,
-    scholar: null,
+    scholar: "https://scholar.google.com/citations?user=6OFXmVgAAAAJ&hl=en",
     cv: "/cv",
     studio: "https://aynko.vercel.app",
   },
