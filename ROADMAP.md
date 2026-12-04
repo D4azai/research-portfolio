@@ -55,3 +55,11 @@
 - [x] Verify that no database, backend, paid infrastructure, or custom Vercel configuration is required.
 - [ ] Confirm `aymanechellak.vercel.app` availability and set `NEXT_PUBLIC_SITE_URL` in Vercel.
 - [ ] Review a Vercel preview deployment before any production release.
+
+## Phase 7 - Unified academic presentation
+
+- [x] Consolidate primary navigation into Home, Research, Beyond Academia, and CV.
+- [x] Make the homepage a complete academic and personal overview.
+- [x] Combine research projects, reports, and publications under the Research archive.
+- [x] Combine teaching, music, languages, and independent engineering under Beyond Academia.
+- [ ] Add verified reports, publications, and downloadable documents as they become available.

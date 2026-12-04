@@ -1,14 +1,12 @@
 import { AcademicLinks } from "@/components/academic-links";
+import { AcademicTimeline } from "@/components/academic-timeline";
 import { PortraitPlaceholder } from "@/components/portrait-placeholder";
 import { ProjectPreview } from "@/components/project-preview";
 import { SectionHeading } from "@/components/section-heading";
+import { aboutContent } from "@/content/about";
+import { cvContent } from "@/content/cv";
 import { projects } from "@/content/projects";
-
-const interests = [
-  "Machine Learning & Multimodal AI",
-  "Scientific Machine Learning",
-  "Robust & Efficient Learning",
-];
+import { researchContent } from "@/content/research";
 
 export default function HomePage() {
   return (
@@ -22,8 +20,11 @@ export default function HomePage() {
             <em>Chellak</em>
           </h1>
           <p className="hero__bio">
-            Final-year engineering student in Data Science and Computer Science,
-            preparing for doctoral research in Artificial Intelligence.
+            I am a final-year engineering student in Data Science and Computer
+            Science at the Faculty of Sciences and Techniques of Mohammedia. I
+            am preparing for doctoral research in Artificial Intelligence, while
+            keeping mathematics, teaching, music, and independent engineering
+            part of the same picture.
           </p>
         </div>
         <div className="hero__side">
@@ -42,14 +43,28 @@ export default function HomePage() {
         <SectionHeading
           index="01 / Focus"
           title="Research interests"
-          intro="Questions at the intersection of learning systems, scientific knowledge, and dependable computation."
+          intro={researchContent.introduction.paragraphs[0]}
         />
-        <div id="interests-title" className="interest-grid">
-          {interests.map((interest, index) => (
-            <div key={interest} className="interest">
-              <span className="interest__number">0{index + 1}</span>
-              <h3 className="interest__title">{interest}</h3>
-            </div>
+        <div
+          id="interests-title"
+          className="research-direction-grid home-research-grid"
+        >
+          {researchContent.directions.map((direction) => (
+            <article className="research-direction" key={direction.number}>
+              <p className="research-direction__number">{direction.number}</p>
+              <h3 className="research-direction__title">{direction.title}</h3>
+              <p className="research-direction__description">
+                {direction.description}
+              </p>
+              <ul
+                className="research-direction__keywords"
+                aria-label={`${direction.title} topics`}
+              >
+                {direction.keywords.map((keyword) => (
+                  <li key={keyword}>{keyword}</li>
+                ))}
+              </ul>
+            </article>
           ))}
         </div>
       </section>
@@ -57,8 +72,8 @@ export default function HomePage() {
       <section className="home-section" aria-labelledby="projects-title">
         <SectionHeading
           index="02 / Work"
-          title="Selected projects"
-          intro="Research companions built from public source materials, with methods, artifacts, and outcomes documented carefully."
+          title="Selected research projects"
+          intro="I publish project companions only when the questions, methods, and evidence can be described clearly."
         />
         <div id="projects-title" className="project-list">
           {projects
@@ -74,45 +89,73 @@ export default function HomePage() {
               />
             ))}
         </div>
+        <p className="home-section__link">
+          <a href="/research#projects">See the research archive →</a>
+        </p>
       </section>
 
       <section className="home-section" aria-labelledby="experience-title">
         <SectionHeading
-          index="03 / Formation"
-          title="Academic experience"
-          intro="A concise record of the formation behind this research portfolio."
+          index="03 / Journey"
+          title="Academic and professional journey"
+          intro="The education, internships, and independent engineering work that have shaped my current direction."
         />
-        <div id="experience-title" className="experience-grid">
-          <p className="experience__period">Current</p>
-          <div>
-            <h3 className="experience__title">
-              Engineering studies in Data Science & Computer Science
-            </h3>
-            <p className="experience__text">
-              Expected 2027, Faculty of Sciences and Techniques of Mohammedia,
-              Morocco.
-            </p>
+        <div id="experience-title" className="home-journey">
+          <AcademicTimeline entries={aboutContent.academicJourney} />
+          <div className="home-professional-record">
+            <p className="section-heading__index">Professional experience</p>
+            <div className="academic-record-list">
+              {cvContent.technicalExperience.slice(0, 3).map((record) => (
+                <article
+                  className="academic-record"
+                  key={`${record.period}-${record.title}`}
+                >
+                  <p className="academic-record__period">{record.period}</p>
+                  <div>
+                    <h3>{record.title}</h3>
+                    <p className="academic-record__institution">
+                      {record.institution}
+                    </p>
+                    <p className="academic-record__detail">{record.detail}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="home-section" aria-labelledby="updates-title">
+      <section className="home-section beyond" aria-labelledby="beyond-title">
         <SectionHeading
-          index="04 / Notes"
-          title="Recent updates"
-          intro="Research notes and public milestones will appear here when there is substantive, verifiable content to share."
+          index="04 / Beyond"
+          title="Beyond academia"
+          intro="Teaching, music, and independent engineering are part of how I learn, communicate, and work."
         />
-        <p id="updates-title" className="empty-note">
-          No public updates yet.
+        <div id="beyond-title" className="home-beyond-links">
+          {aboutContent.beyondAcademia.map((entry) => (
+            <p key={entry.label}>
+              <strong>{entry.title}</strong>
+              <span>{entry.text}</span>
+            </p>
+          ))}
+        </div>
+        <p className="home-section__link">
+          <a href="/beyond-academia">Read beyond academia →</a>
         </p>
       </section>
 
-      <section className="home-section beyond" aria-labelledby="beyond-title">
-        <p className="section-heading__index">05 / Beyond</p>
-        <p id="beyond-title" className="beyond__text">
-          A small space for the ideas, books, tools, and practices that shape
-          the work outside formal research.
-        </p>
+      <section
+        className="home-section home-contact"
+        aria-labelledby="contact-title"
+      >
+        <SectionHeading
+          index="05 / Contact"
+          title="Contact and academic profiles"
+          intro="For research conversations, collaboration, or future doctoral opportunities, the verified profiles below are the best starting points."
+        />
+        <div id="contact-title">
+          <AcademicLinks />
+        </div>
       </section>
     </div>
   );

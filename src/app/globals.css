@@ -1560,6 +1560,133 @@ a:focus-visible {
   line-height: 1.7;
 }
 
+.home-section__link {
+  margin: 28px 0 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+.home-section__link a,
+.beyond-work-item a,
+.research-archive a {
+  color: var(--ink);
+  text-underline-offset: 4px;
+}
+.home-journey {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+}
+.home-professional-record > p {
+  margin: 0 0 18px;
+}
+.home-beyond-links {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  border-top: 1px solid var(--line);
+}
+.home-beyond-links p {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  border-right: 1px solid var(--line);
+  padding: 20px 24px 0 0;
+}
+.home-beyond-links p:last-child {
+  border-right: 0;
+}
+.home-beyond-links strong,
+.beyond-work-item h2,
+.research-archive h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+.home-beyond-links span,
+.beyond-work-item p,
+.research-archive article > p:not(.section-heading__index) {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.home-contact .academic-links {
+  border-top: 1px solid var(--line);
+}
+.home-research-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+.research-archive__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  border-top: 1px solid var(--line);
+}
+.research-archive article {
+  min-height: 220px;
+  border-right: 1px solid var(--line);
+  padding: 20px 24px 0 0;
+}
+.research-archive article:last-child {
+  border-right: 0;
+}
+.research-archive h2 {
+  margin: 42px 0 16px;
+}
+.research-archive article > p:not(.section-heading__index) {
+  margin: 0 0 20px;
+}
+.beyond-shell {
+  width: min(100% - 48px, 1180px);
+  margin: 0 auto;
+}
+.beyond-intro {
+  max-width: 900px;
+  padding: 100px 0 88px;
+  border-bottom: 1px solid var(--line);
+}
+.beyond-intro h1 {
+  max-width: 850px;
+  margin: 20px 0 26px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(3rem, 7vw, 6.2rem);
+  font-weight: 400;
+  letter-spacing: -0.075em;
+  line-height: 0.9;
+}
+.beyond-intro__text {
+  max-width: 680px;
+  color: #454545;
+  font-size: 18px;
+  line-height: 1.7;
+}
+.beyond-intro__text p {
+  margin: 0 0 18px;
+}
+.beyond-work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+.beyond-work-item {
+  border-top: 1px solid var(--line);
+  padding: 20px 0 0;
+}
+.beyond-work-item h2 {
+  margin: 38px 0 16px;
+  font-size: 32px;
+}
+.beyond-work-item p:not(.section-heading__index) {
+  max-width: 560px;
+  margin: 0 0 20px;
+}
+.beyond-work-item a {
+  font-size: 13px;
+  font-weight: 600;
+}
+
 @media (max-width: 760px) {
   .site-header__inner {
     align-items: flex-start;
@@ -1844,5 +1971,25 @@ a:focus-visible {
   .teaching-materials__note {
     grid-template-columns: 1fr;
     gap: 16px;
+  }
+  .home-journey,
+  .home-beyond-links,
+  .research-archive__grid,
+  .beyond-work-grid {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .home-beyond-links p,
+  .research-archive article {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 20px 0 24px;
+  }
+  .home-beyond-links p:last-child,
+  .research-archive article:last-child {
+    border-bottom: 0;
+  }
+  .beyond-intro {
+    padding: 72px 0 74px;
   }
 }

@@ -5,13 +5,10 @@ export const siteConfig = {
   description:
     "Academic and research portfolio of Aymane Chellak, a final-year engineering student in Data Science and Computer Science.",
   navigation: [
-    { href: "/about", label: "About" },
+    { href: "/", label: "Home" },
     { href: "/research", label: "Research" },
-    { href: "/projects", label: "Projects" },
-    { href: "/teaching", label: "Teaching" },
-    { href: "/reports", label: "Reports" },
+    { href: "/beyond-academia", label: "Beyond Academia" },
     { href: "/cv", label: "CV" },
-    { href: "/contact", label: "Contact" },
   ],
   links: {
     github: "https://github.com/D4azai",

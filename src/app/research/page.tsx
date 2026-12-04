@@ -2,6 +2,9 @@ import Link from "next/link";
 import { InstitutionAffiliation } from "@/components/institution-affiliation";
 import { ResearchDirection } from "@/components/research-direction";
 import { SectionHeading } from "@/components/section-heading";
+import { projects } from "@/content/projects";
+import { publications } from "@/content/publications";
+import { reports } from "@/content/reports";
 import { researchContent } from "@/content/research";
 
 export default function ResearchPage() {
@@ -80,9 +83,58 @@ export default function ResearchPage() {
           title={independentProjects.title}
           intro={independentProjects.description}
         />
-        <div id="projects-title" className="research-projects-note">
+        <div id="projects" className="research-projects-note">
           <p>{independentProjects.status}</p>
           <Link href="/projects">View the project directory ↗</Link>
+        </div>
+      </section>
+
+      <section
+        className="home-section research-archive"
+        id="archive"
+        aria-labelledby="archive-title"
+      >
+        <SectionHeading
+          index="05 / Archive"
+          title="Reports and publications"
+          intro="Research reports, notes, and future publications will be gathered under this research archive as verified material becomes ready to share."
+        />
+        <div id="archive-title" className="research-archive__grid">
+          <article>
+            <p className="section-heading__index">Reports and notes</p>
+            <h2>
+              {reports.length
+                ? `${reports.length} published item${reports.length === 1 ? "" : "s"}`
+                : "No published reports yet"}
+            </h2>
+            <p>
+              Independent reports and research notes will be added when their
+              supporting content and references are ready.
+            </p>
+            <Link href="/reports">Open reports archive →</Link>
+          </article>
+          <article>
+            <p className="section-heading__index">Publications</p>
+            <h2>
+              {publications.length
+                ? `${publications.length} verified record${publications.length === 1 ? "" : "s"}`
+                : "Future publications"}
+            </h2>
+            <p>
+              Peer-reviewed publications and preprints will appear here only
+              with verified bibliographic information.
+            </p>
+            <Link href="/publications">Publication status →</Link>
+          </article>
+          <article>
+            <p className="section-heading__index">Published projects</p>
+            <h2>{projects.length} research companions</h2>
+            <p>
+              Each project page records its evidence, limitations, and
+              reproducibility status.
+            </p>
+            <Link href="/projects">Browse projects →</Link>
+          </article>
         </div>
       </section>
 
@@ -91,7 +143,7 @@ export default function ResearchPage() {
         aria-labelledby="doctoral-title"
       >
         <SectionHeading
-          index="05 / Doctoral direction"
+          index="06 / Doctoral direction"
           title="A direction for doctoral research"
         />
         <p id="doctoral-title" className="research-doctoral__text">
