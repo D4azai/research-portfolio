@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SiteHeader } from "@/components/site-header";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
@@ -57,7 +58,7 @@ export default function RootLayout({
             <div className="site-footer__identity">
               <span className="site-footer__mark">AC</span>
               <span>
-                © {new Date().getFullYear()} {siteConfig.name}
+                {"\u00a9"} {new Date().getFullYear()} {siteConfig.name}
               </span>
             </div>
             <span className="site-footer__descriptor">
@@ -65,9 +66,9 @@ export default function RootLayout({
             </span>
             <nav className="site-footer__nav" aria-label="Footer navigation">
               {siteConfig.navigation.map((item) => (
-                <a key={item.href} href={item.href}>
+                <Link key={item.href} href={item.href}>
                   {item.label}
-                </a>
+                </Link>
               ))}
             </nav>
           </div>

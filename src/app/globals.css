@@ -2071,7 +2071,8 @@ body {
 }
 
 .site-nav__link:hover::after,
-.site-nav__link:focus-visible::after {
+.site-nav__link:focus-visible::after,
+.site-nav__link[aria-current="page"]::after {
   transform: scaleX(1);
   transform-origin: left;
 }
@@ -2500,5 +2501,11 @@ body {
 
   .site-footer__nav {
     justify-content: flex-start;
+  }
+}
+
+@media (max-width: 760px) {
+  .section-heading {
+    grid-template-columns: 1fr;
   }
 }
