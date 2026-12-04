@@ -1,0 +1,132 @@
+import { ResearchCitation } from "@/components/research/research-citation";
+import { ResearchCode } from "@/components/research/research-code";
+import { ResearchDiagram } from "@/components/research/research-diagram";
+import { ResearchEquation } from "@/components/research/research-equation";
+import { ResearchSection } from "@/components/research/research-section";
+
+<ResearchSection index="01" title="Motivation and problem statement">
+
+CO₂ FieldLab explores how a reactive electrode boundary changes a stationary concentration field in a small three-dimensional domain. It is designed as an interactive numerical demonstrator for finite-element assembly, boundary conditions, and solver diagnostics.
+
+</ResearchSection>
+
+<ResearchSection index="02" title="Research question">
+
+The project asks whether a compact, typed finite-element implementation can produce physically interpretable stationary diffusion fields while exposing enough diagnostics to validate the numerical solve. The public repository does not claim a calibrated prediction of a real electrochemical cell.
+
+</ResearchSection>
+
+<ResearchSection index="03" title="Related work and scope">
+
+The repository is a self-contained computational-science prototype. Its README describes a three-dimensional P1 tetrahedral finite-element model, analytical one-dimensional validation, and limiting-case tests. No external bibliography or experimental comparison was verified in the public repository.
+
+</ResearchSection>
+
+<ResearchSection index="04" title="Methodology">
+
+The solver generates a structured Cartesian grid and subdivides each cell into six tetrahedra. It assembles a sparse diffusion stiffness system, applies a top Dirichlet condition, a bottom Robin condition on the reactive patch, and no-flux conditions elsewhere, then solves with conjugate gradient and diagonal preconditioning.
+
+<ResearchDiagram
+  title="Audited finite-element path"
+  steps={[
+    "Geometry + mesh",
+    "P1 tetrahedra",
+    "Boundary conditions",
+    "Sparse CG solve",
+    "Flux + diagnostics",
+  ]}
+/>
+
+</ResearchSection>
+
+<ResearchSection index="05" title="Mathematical formulation">
+
+The model is a stationary diffusion problem. The repository describes the concentration field using a diffusion operator and a reactive boundary condition. A compact representation of the bulk equation is:
+
+<ResearchEquation
+  expression={"-\\nabla \\cdot (D \\nabla c) = 0"}
+  label="Stationary diffusion equation"
+/>
+
+On the reactive electrode boundary, the Robin condition is represented by a flux proportional to the local concentration through a reaction coefficient. The exact implementation and parameter conventions remain in `src/lib/fem.ts` in the source repository.
+
+</ResearchSection>
+
+<ResearchSection index="06" title="Model architecture">
+
+The numerical architecture is composed of typed geometry and mesh structures, tetrahedral element assembly, sparse matrix operations, a preconditioned conjugate-gradient solver, and post-processing for flux, average concentration, extrema, residual, convergence, and solve time. Supported electrode shapes include disk, square, and comb geometries.
+
+</ResearchSection>
+
+<ResearchSection index="07" title="Datasets and experimental protocol">
+
+This is a model-based simulation and does not use a training dataset. The README gives illustrative parameters including a domain of `10 × 10 × 4 mm`, `D = 2e-9 m²/s`, `k = 1e-5 m/s`, and bulk concentration `1`. The repository exposes geometry and resolution controls rather than a fixed physical experiment.
+
+</ResearchSection>
+
+<ResearchSection index="08" title="Baselines and evaluation metrics">
+
+The committed tests provide numerical baselines rather than machine-learning baselines. They check mesh element counts, electrode predicates, a one-dimensional Robin analytical solution, the zero-reaction uniform solution, zero flux in the no-reaction limit, and increased flux under higher reaction strength. Solver convergence, residual, iterations, flux, and concentration statistics are exposed as diagnostics.
+
+</ResearchSection>
+
+<ResearchSection index="09" title="Results">
+
+The verified results are implementation-validation tests. The fully reactive-bottom case is compared with the one-dimensional Robin analytical solution within the repository's test tolerance. Zero reaction produces a uniform field and zero flux, and higher reaction increases flux. These checks do not constitute measured CO₂-capture results or validation against a real electrochemical cell.
+
+</ResearchSection>
+
+<ResearchSection index="10" title="Discussion">
+
+The project demonstrates how a small scientific-computing application can make numerical assumptions visible and testable. Its strongest evidence is solver validation in limiting and analytical cases. The current model should be read as a numerical demonstrator whose physical interpretation depends on the simplified boundary conditions and transport assumptions.
+
+</ResearchSection>
+
+<ResearchSection index="11" title="Limitations">
+
+The README explicitly excludes convection, electromigration, and detailed reaction chemistry. The geometry, mesh, and boundary conditions are simplified. No calibration study, uncertainty analysis, mesh-convergence report, or measured-data comparison was verified.
+
+</ResearchSection>
+
+<ResearchSection index="12" title="Future research directions">
+
+- Add mesh-refinement and convergence studies for each electrode geometry.
+- Perform sensitivity analysis over diffusion, reaction, concentration, and resolution parameters.
+- Compare against published analytical cases and measured electrocatalytic data.
+- Add the transport and reaction terms needed for a clearly defined physical setting.
+- Report uncertainty and parameter-calibration procedures before making predictive claims.
+
+</ResearchSection>
+
+<ResearchSection index="13" title="Reproducibility">
+
+The public repository contains the typed solver in `src/lib/fem.ts`, automated checks in `tests/fem.test.ts`, and a static Next.js application. The repository README is the authoritative source for setup and interactive use. No dataset or external document is required for the committed unit-test validation.
+
+<ResearchCode language="shell">npm install npm test</ResearchCode>
+
+</ResearchSection>
+
+<ResearchSection index="14" title="Repository and references">
+
+<div className="research-citations">
+  <ResearchCitation
+    label="View source repository"
+    href="https://github.com/D4azai/co2-fem-simulator"
+  />
+</div>
+<div className="research-citation-item">
+  <ResearchCitation
+    label="Read the model description"
+    href="https://github.com/D4azai/co2-fem-simulator/blob/main/README.md"
+  />
+</div>
+<div className="research-citation-item">
+  <ResearchCitation
+    label="Inspect the FEM implementation"
+    href="https://github.com/D4azai/co2-fem-simulator/blob/main/src/lib/fem.ts"
+  />
+</div>
+
+No technical-report download or external publication record was verified in the audited repository.
+
+</ResearchSection>

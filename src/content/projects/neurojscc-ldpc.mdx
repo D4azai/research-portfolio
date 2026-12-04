@@ -1,0 +1,202 @@
+import { ResearchCitation } from "@/components/research/research-citation";
+import { ResearchCode } from "@/components/research/research-code";
+import { ResearchDiagram } from "@/components/research/research-diagram";
+import { ResearchEquation } from "@/components/research/research-equation";
+import { ResearchFigure } from "@/components/research/research-figure";
+import { ResearchSection } from "@/components/research/research-section";
+import { ResearchTable } from "@/components/research/research-table";
+
+<ResearchSection index="01" title="Motivation and problem statement">
+
+The project asks whether an explicit Tanner graph gives a neural decoder useful information that cannot be recovered reliably from node features alone. This is studied in a controlled LDPC simulation, alongside an earlier neural joint source-channel coding video-reconstruction branch.
+
+</ResearchSection>
+
+<ResearchSection index="02" title="Research question">
+
+The primary question is: **does explicit graph structure improve neural LDPC decoding over a feature-only MLP under the same simulated conditions?** Supporting questions examine edge reconstructibility from node attributes and the effect of degree-preserving graph perturbations on the observed GNN advantage.
+
+</ResearchSection>
+
+<ResearchSection index="03" title="Related work and scope">
+
+The repository is positioned at the intersection of classical LDPC belief-propagation decoding, neural decoding, graph neural networks, and neural joint source-channel coding. No external bibliography or peer-reviewed reference list was verified in the public repository. This page therefore cites the project's own documentation rather than adding unverified academic citations.
+
+<div className="research-citations">
+  <ResearchCitation
+    label="Repository README"
+    href="https://github.com/D4azai/NeuroJSCC-LDPC/blob/main/README.md"
+  />{" "}
+  ·{" "}
+  <ResearchCitation
+    label="Repository audit"
+    href="https://github.com/D4azai/NeuroJSCC-LDPC/blob/main/docs/repository_audit.md"
+  />
+</div>
+
+</ResearchSection>
+
+<ResearchSection index="04" title="Methodology">
+
+The graph study compares a classical normalized min-sum belief-propagation decoder, a feature-only multilayer perceptron, and a Tanner-graph GNN decoder. The channel simulation uses binary codewords, BPSK modulation, and additive white Gaussian noise. The edge-reconstruction study uses logistic and small-MLP predictors with uniform or hard negative sampling. Graph perturbation uses degree-preserving double-edge swaps.
+
+<ResearchDiagram
+  title="Audited decoding path"
+  steps={[
+    "Binary codewords",
+    "BPSK + AWGN",
+    "BP / MLP / GNN",
+    "BER comparison",
+  ]}
+/>
+
+</ResearchSection>
+
+<ResearchSection index="05" title="Mathematical formulation">
+
+The public implementation models a binary codeword transmitted with BPSK over an AWGN channel. In the notation used here, the received signal can be represented as:
+
+<ResearchEquation
+  expression={"y = (1 - 2c) + n, \\qquad n \\sim \\mathcal{N}(0, \\sigma^2)"}
+  label="BPSK transmission with additive Gaussian noise"
+/>
+
+The decoding objective is evaluated through bit error rate, computed by comparing the recovered bits with the transmitted codeword. The graph decoder receives the Tanner connectivity as an additional structural input; the MLP receives node features without explicit graph edges.
+
+</ResearchSection>
+
+<ResearchSection index="06" title="Model architecture">
+
+The learned comparison consists of a feature-only MLP and a message-passing GNN over a Tanner graph. The classical reference is normalized min-sum belief propagation. The repository also contains convolutional semantic encoder and decoder modules for the earlier neural JSCC video branch, but that branch is not the basis of the committed graph-decoding result.
+
+<ResearchFigure
+  src="https://raw.githubusercontent.com/D4azai/NeuroJSCC-LDPC/main/evaluation/comparison_results/metrics_plot.png"
+  alt="Committed comparison metrics plot from the NeuroJSCC-LDPC repository"
+  caption="A repository-hosted comparison plot. The plotted experiment concerns the committed decoding study; the original repository remains the source of truth for exact values and configuration."
+  source="evaluation/comparison_results/metrics_plot.png"
+/>
+
+</ResearchSection>
+
+<ResearchSection index="07" title="Datasets and experimental protocol">
+
+The audited decoding study uses the configured `cyclic_24_12` code family and simulated codewords rather than a natural-world dataset. The README reports matched codewords, noise conditions, splits, seeds, epochs, optimizer settings, and validation selection for the learned models. Five seeds and 25 seed/SNR comparisons are reported. The earlier video branch references UCF101 preparation, but its data and checkpoints are not versioned in the public repository.
+
+</ResearchSection>
+
+<ResearchSection index="08" title="Baselines and evaluation metrics">
+
+Normalized min-sum belief propagation is the classical baseline. The feature-only MLP is the learned non-graph baseline, while the GNN tests the value of explicit Tanner connectivity. Decoding is evaluated with BER. Edge reconstruction reports ROC-AUC and average precision.
+
+</ResearchSection>
+
+<ResearchSection index="09" title="Results">
+
+The following values are transcribed from the committed `results/decoding_summary.csv` and the repository README. They describe the configured simulation only.
+
+<ResearchTable
+  caption="Mean BER ± reported variation across the configured runs"
+  headers={["SNR", "Belief propagation", "GNN", "MLP", "GNN improvement"]}
+  rows={[
+    [
+      "0 dB",
+      "0.102374 ± 0.000386",
+      "0.139872 ± 0.000833",
+      "0.160272 ± 0.000571",
+      "0.0204",
+    ],
+    [
+      "1 dB",
+      "0.067489 ± 0.001363",
+      "0.112484 ± 0.000660",
+      "0.132782 ± 0.001141",
+      "0.0203",
+    ],
+    [
+      "2 dB",
+      "0.039836 ± 0.000965",
+      "0.087056 ± 0.000701",
+      "0.106893 ± 0.001125",
+      "0.0198",
+    ],
+    [
+      "3 dB",
+      "0.021391 ± 0.000733",
+      "0.052155 ± 0.015339",
+      "0.082503 ± 0.000813",
+      "0.0303",
+    ],
+    [
+      "4 dB",
+      "0.010612 ± 0.000554",
+      "0.028314 ± 0.014251",
+      "0.061402 ± 0.001534",
+      "0.0331",
+    ],
+  ]}
+/>
+
+The README states that the GNN has lower BER than the MLP in all 25 seed/SNR comparisons, while belief propagation remains strongest. It also reports uniform-negative logistic edge-reconstruction ROC-AUC of `0.42595 ± 0.07027`, hard-negative logistic ROC-AUC of `0.79062 ± 0.08651`, and an approximately `0.0198` graph gain across the tested rewiring levels.
+
+</ResearchSection>
+
+<ResearchSection index="10" title="Discussion">
+
+Within this controlled setting, the GNN improves over the feature-only MLP, but neither learned decoder surpasses normalized min-sum belief propagation. The perturbation results do not show a meaningful change in the measured graph gain under the tested degree-preserving rewiring. These observations support a bounded claim about the configured code and simulation, not a universal claim about graph structure in neural decoding.
+
+</ResearchSection>
+
+<ResearchSection index="11" title="Limitations">
+
+The study uses one deterministic cyclic graph family, a transductive setup, and a simulated AWGN channel. The repository documentation notes that positional attributes limit general edge-recovery claims. The analog JSCC and binary LDPC branches are not joined through an explicit quantization and rate-allocation experiment. The original video branch also lacks a fully auditable data-and-checkpoint release.
+
+</ResearchSection>
+
+<ResearchSection index="12" title="Future research directions">
+
+- Repeat the comparison across multiple LDPC code families and graph generators.
+- Match parameter counts and compute budgets more tightly across the MLP and GNN.
+- Test additional channel conditions and out-of-distribution graph structures.
+- Connect the JSCC and LDPC branches through an explicit rate-allocation study.
+- Release the exact environment, generated artifacts, and data preparation record for a clean reproduction.
+
+</ResearchSection>
+
+<ResearchSection index="13" title="Reproducibility">
+
+The public repository provides configurations under `configs/`, experiments under `experiments/`, evaluation scripts under `evaluation/`, tests under `tests/`, and result summaries under `results/`. The documented entry points include:
+
+<ResearchCode language="shell">
+  python -m experiments.edge_reconstructibility --config configs/base.yaml
+  python -m experiments.mlp_vs_gnn --config configs/mlp_vs_gnn.yaml python -m
+  experiments.graph_perturbation --config configs/graph_perturbation.yaml
+</ResearchCode>
+
+The exact command-line options and environment should be checked against the repository before execution. No generated checkpoint or local dataset is distributed by this site.
+
+</ResearchSection>
+
+<ResearchSection index="14" title="Repository and references">
+
+<div className="research-citation-item">
+  <ResearchCitation
+    label="View source repository"
+    href="https://github.com/D4azai/NeuroJSCC-LDPC"
+  />
+</div>
+<div className="research-citation-item">
+  <ResearchCitation
+    label="Read the repository README"
+    href="https://github.com/D4azai/NeuroJSCC-LDPC/blob/main/README.md"
+  />
+</div>
+<div className="research-citation-item">
+  <ResearchCitation
+    label="Inspect the committed decoding summary"
+    href="https://github.com/D4azai/NeuroJSCC-LDPC/blob/main/results/decoding_summary.csv"
+  />
+</div>
+
+No technical-report download or external publication record was verified in the audited repository.
+
+</ResearchSection>
