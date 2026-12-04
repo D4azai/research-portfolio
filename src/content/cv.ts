@@ -25,6 +25,14 @@ export const cvContent = {
       detail:
         "Project-based training in C, Unix/Linux, algorithms, and debugging.",
     },
+    {
+      period: "2022–2023",
+      title: "Programming qualification",
+      institution:
+        "Centre Social d’Éducation et de Formation Al Korb, Fès, Morocco",
+      detail:
+        "One-year qualification covering static websites, SQL databases, algorithms, C, C#, Java, stored procedures, and client/server application development.",
+    },
   ],
   researchExperience: [
     {
