@@ -54,10 +54,22 @@ export default function RootLayout({
         <main id="main-content">{children}</main>
         <footer className="site-footer">
           <div className="site-footer__inner">
-            <span>
-              © {new Date().getFullYear()} {siteConfig.name}
+            <div className="site-footer__identity">
+              <span className="site-footer__mark">AC</span>
+              <span>
+                © {new Date().getFullYear()} {siteConfig.name}
+              </span>
+            </div>
+            <span className="site-footer__descriptor">
+              Academic portfolio / AI research
             </span>
-            <span>Academic portfolio / AI research</span>
+            <nav className="site-footer__nav" aria-label="Footer navigation">
+              {siteConfig.navigation.map((item) => (
+                <a key={item.href} href={item.href}>
+                  {item.label}
+                </a>
+              ))}
+            </nav>
           </div>
         </footer>
       </body>
