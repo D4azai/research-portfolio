@@ -7,6 +7,7 @@ import { aboutContent } from "@/content/about";
 import { cvContent } from "@/content/cv";
 import { projects } from "@/content/projects";
 import { researchContent } from "@/content/research";
+import { siteConfig } from "@/config/site";
 
 export default function HomePage() {
   return (
@@ -20,6 +21,9 @@ export default function HomePage() {
             <em>Chellak</em>
           </h1>
           <p className="hero__bio">{aboutContent.introduction.paragraphs[0]}</p>
+          <p className="hero__currently">
+            <span>Currently</span> {aboutContent.introduction.currently}
+          </p>
         </div>
         <div className="hero__side">
           <PortraitPlaceholder />
@@ -80,6 +84,8 @@ export default function HomePage() {
                 status={project.statusLabel}
                 description={project.summary}
                 href={`/projects/${project.slug}`}
+                topics={project.topics}
+                repository={project.repository}
               />
             ))}
         </div>
@@ -145,10 +151,13 @@ export default function HomePage() {
         <SectionHeading
           index="05 / Contact"
           title="Contact and academic profiles"
-          intro="For research conversations, collaboration, or future doctoral opportunities, the verified profiles below are the best starting points."
+          intro="For research conversations, collaboration, or future doctoral opportunities, email is the most direct way to reach me."
         />
         <div id="contact-title">
-          <AcademicLinks />
+          <p className="home-contact__availability">
+            {siteConfig.contact.availability}
+          </p>
+          <AcademicLinks includeEmail includeSocial />
         </div>
       </section>
     </div>

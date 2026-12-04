@@ -15,6 +15,12 @@ export const metadata: Metadata = {
     title: siteConfig.name,
     description: siteConfig.description,
     type: "website",
+    images: [
+      {
+        url: "/figures/aymane-portrait.jpg",
+        alt: "Portrait of Aymane Chellak",
+      },
+    ],
     ...(siteConfig.siteUrl ? { url: siteConfig.siteUrl } : {}),
   },
   twitter: {
@@ -33,10 +39,14 @@ export default function RootLayout({
     name: siteConfig.name,
     jobTitle: "Data Science and Computer Science engineering student",
     description: siteConfig.description,
+    email: siteConfig.contact.email,
     ...(siteConfig.siteUrl ? { url: siteConfig.siteUrl } : {}),
     sameAs: [
       siteConfig.links.github,
+      siteConfig.links.linkedin,
       siteConfig.links.scholar,
+      siteConfig.links.x,
+      siteConfig.links.instagram,
       siteConfig.links.studio,
     ].filter(Boolean),
   };

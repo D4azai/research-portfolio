@@ -7,14 +7,41 @@ type AcademicLink = {
   external: boolean;
 };
 
-const links = [
-  { label: "CV", href: siteConfig.links.cv, external: false },
-  { label: "GitHub", href: siteConfig.links.github, external: true },
-  { label: "LinkedIn", href: siteConfig.links.linkedin, external: true },
-  { label: "Google Scholar", href: siteConfig.links.scholar, external: true },
-].filter((link) => Boolean(link.href)) as AcademicLink[];
+type AcademicLinksProps = {
+  includeSocial?: boolean;
+  includeEmail?: boolean;
+};
 
-export function AcademicLinks() {
+export function AcademicLinks({
+  includeSocial = false,
+  includeEmail = false,
+}: AcademicLinksProps) {
+  const links = [
+    { label: "CV", href: siteConfig.links.cv, external: false },
+    { label: "GitHub", href: siteConfig.links.github, external: true },
+    { label: "LinkedIn", href: siteConfig.links.linkedin, external: true },
+    { label: "Google Scholar", href: siteConfig.links.scholar, external: true },
+    ...(includeSocial
+      ? [
+          { label: "X", href: siteConfig.links.x, external: true },
+          {
+            label: "Instagram",
+            href: siteConfig.links.instagram,
+            external: true,
+          },
+        ]
+      : []),
+    ...(includeEmail
+      ? [
+          {
+            label: siteConfig.contact.email,
+            href: `mailto:${siteConfig.contact.email}`,
+            external: false,
+          },
+        ]
+      : []),
+  ].filter((link) => Boolean(link.href)) as AcademicLink[];
+
   return (
     <div className="academic-links" aria-label="Academic links">
       {links.map((link) =>

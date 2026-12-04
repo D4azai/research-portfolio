@@ -3,9 +3,11 @@ export const aboutContent = {
     eyebrow: "About / 01",
     title: "A wider view of the work",
     paragraphs: [
-      "I am a final-year engineering student in Data Science and Computer Science at FST Mohammedia, interested in pursuing a PhD in Artificial Intelligence. Beyond academia, music remains my refuge from the noise of everyday life, while teaching is my way of sharing knowledge and making learning meaningful.",
+      "I am a final-year engineering student in Data Science and Computer Science at FST Mohammedia, looking for doctoral research in Artificial Intelligence starting in 2027. My interests focus on multimodal learning, scientific machine learning, and robust, efficient learning systems.",
       "I am interested in pursuing doctoral research in Artificial Intelligence. This site is a place to keep that direction clear while documenting the work, questions, and practices that shape it.",
     ],
+    currently:
+      "completing my engineering degree and preparing for research experience in AI-assisted scientific data analysis.",
   },
   photograph: {
     path: "/figures/aymane-portrait.jpg",
