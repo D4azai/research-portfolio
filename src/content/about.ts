@@ -3,7 +3,7 @@ export const aboutContent = {
     eyebrow: "About / 01",
     title: "A wider view of the work",
     paragraphs: [
-      "I am Aymane Chellak, a final-year engineering student in Data Science and Computer Science. My studies have led me toward Artificial Intelligence, while my interests continue to extend across mathematics, teaching, music, and independent software work.",
+      "I am a final-year engineering student in Data Science and Computer Science at FST Mohammedia, interested in pursuing a PhD in Artificial Intelligence. Beyond academia, music remains my refuge from the noise of everyday life, while teaching is my way of sharing knowledge and making learning meaningful.",
       "I am interested in pursuing doctoral research in Artificial Intelligence. This site is a place to keep that direction clear while documenting the work, questions, and practices that shape it.",
     ],
   },

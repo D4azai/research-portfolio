@@ -19,13 +19,7 @@ export default function HomePage() {
             <br />
             <em>Chellak</em>
           </h1>
-          <p className="hero__bio">
-            I am a final-year engineering student in Data Science and Computer
-            Science at the Faculty of Sciences and Techniques of Mohammedia. I
-            am preparing for doctoral research in Artificial Intelligence, while
-            keeping mathematics, teaching, music, and independent engineering
-            part of the same picture.
-          </p>
+          <p className="hero__bio">{aboutContent.introduction.paragraphs[0]}</p>
         </div>
         <div className="hero__side">
           <PortraitPlaceholder />
