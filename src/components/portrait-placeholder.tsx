@@ -1,16 +1,16 @@
+import Image from "next/image";
+
 export function PortraitPlaceholder() {
   return (
-    <div
-      className="portrait-placeholder"
-      role="img"
-      aria-label="Portrait placeholder"
-    >
-      <span className="portrait-placeholder__monogram">AC</span>
-      <span className="portrait-placeholder__label">
-        Portrait
-        <br />
-        to be added
-      </span>
+    <div className="portrait-placeholder">
+      <Image
+        className="portrait-placeholder__image"
+        src="/figures/aymane-portrait.jpg"
+        alt="Portrait of Aymane Chellak"
+        width={768}
+        height={1024}
+        priority
+      />
     </div>
   );
 }
