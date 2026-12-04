@@ -89,8 +89,8 @@ export default function HomePage() {
               Engineering studies in Data Science & Computer Science
             </h3>
             <p className="experience__text">
-              Final-year engineering student. Further institutional details will
-              be added only when confirmed and ready to publish.
+              Expected 2027, Faculty of Sciences and Techniques of Mohammedia,
+              Morocco.
             </p>
           </div>
         </div>

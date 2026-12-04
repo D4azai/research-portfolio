@@ -14,26 +14,26 @@ export const aboutContent = {
   },
   academicJourney: [
     {
-      period: "Current",
+      period: "Expected 2027",
       title: "Engineering in Data Science & Computer Science",
       institution:
-        "Faculty of Sciences and Technologies of Mohammedia, Morocco",
+        "Faculty of Sciences and Techniques of Mohammedia (FSTM), Morocco",
       description:
-        "My current engineering studies bring together data, computation, and the foundations I want to carry into AI research.",
+        "State engineering degree in Data Science and Computer Science.",
     },
     {
-      period: "Earlier studies",
-      title: "Mathematics & Computer Science",
-      institution: "FSDM",
+      period: "2024",
+      title: "DEUG in Mathematics & Computer Science",
+      institution: "Faculty of Sciences Dhar El Mahraz (FSDM), Fez, Morocco",
       description:
-        "Previous studies in mathematics and computer science continue to influence how I approach technical problems.",
+        "Earlier university studies in mathematics and computer science.",
     },
     {
       period: "Additional training",
-      title: "Programming education",
-      institution: "1337 Coding School",
+      title: "Intensive software engineering training",
+      institution: "1337 Coding School — UM6P, Rabat, Morocco",
       description:
-        "An additional programming education that developed my interest in learning through practice and collaboration.",
+        "Project-based training in C, Unix/Linux, algorithms, debugging, peer review, version control, and testing.",
     },
   ],
   researchInterests: [

@@ -52,8 +52,9 @@ export const researchContent = {
   independentProjects: {
     title: "Independent research projects",
     description:
-      "This section will collect independent investigations with a clear account of their questions, methods, and supporting artifacts.",
-    status: "No independent research projects published yet.",
+      "I document independent investigations with a clear account of their questions, methods, evidence, and limits.",
+    status:
+      "Two project companions are currently published: a neural LDPC decoding study and a finite-element diffusion prototype.",
   },
   doctoralInterests:
     "For doctoral research, I want to study learning systems that combine rich, heterogeneous data with useful structure from the world they describe. I am particularly interested in multimodal and scientific settings, where robustness, adaptation, and computational efficiency are part of the research problem rather than afterthoughts.",

@@ -65,10 +65,7 @@ export default function CvPage() {
       </section>
 
       <section className="cv-section" aria-labelledby="selected-projects-title">
-        <SectionHeading
-          index="04 / Projects"
-          title="Selected research projects"
-        />
+        <SectionHeading index="04 / Projects" title="Selected projects" />
         <div id="selected-projects-title" className="cv-project-list">
           {cvContent.selectedProjects.map((project) => (
             <div className="cv-project" key={project.title}>

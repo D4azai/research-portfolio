@@ -6,23 +6,24 @@ export const cvContent = {
   },
   education: [
     {
-      period: "Current",
+      period: "Expected 2027",
       title: "Engineering in Data Science and Computer Science",
       institution:
-        "Faculty of Sciences and Technologies of Mohammedia, Morocco",
-      detail: "Final-year engineering student.",
+        "Faculty of Sciences and Techniques of Mohammedia (FSTM), Morocco",
+      detail: "State engineering degree.",
     },
     {
-      period: "Earlier studies",
-      title: "Mathematics and Computer Science",
-      institution: "FSDM",
-      detail: "Previous studies in mathematics and computer science.",
+      period: "2024",
+      title: "DEUG in Mathematics and Computer Science",
+      institution: "Faculty of Sciences Dhar El Mahraz (FSDM), Fez, Morocco",
+      detail: "University studies in mathematics and computer science.",
     },
     {
       period: "Additional education",
-      title: "Programming education",
-      institution: "1337 Coding School",
-      detail: "Practice-oriented programming education.",
+      title: "Intensive software engineering training",
+      institution: "1337 Coding School — UM6P, Rabat, Morocco",
+      detail:
+        "Project-based training in C, Unix/Linux, algorithms, and debugging.",
     },
   ],
   researchExperience: [
@@ -37,11 +38,32 @@ export const cvContent = {
   ],
   technicalExperience: [
     {
+      period: "2026",
+      title: "Data & AI Engineering Intern",
+      institution: "Maroc Affiliate Network, Morocco",
+      detail:
+        "Python/FastAPI recommendation microservice, KPI dashboards, and PostgreSQL, Redis, and Docker data workflows.",
+    },
+    {
+      period: "2025",
+      title: "AI & Recommendation Systems Engineering Intern",
+      institution: "Leyton, Morocco",
+      detail:
+        "Content-based, collaborative, popularity-based, and hybrid recommendation models, with Kafka, FastAPI, and Elasticsearch workflows.",
+    },
+    {
+      period: "2025",
+      title: "Software & Systems Engineering Intern",
+      institution: "ALTEN, Morocco",
+      detail:
+        "Automotive sensor time-series processing, Kalman filtering, statistical signal analysis, classification, and anomaly detection.",
+    },
+    {
       period: "Independent",
       title: "Freelance software and AI engineer",
       institution: "Independent work",
       detail:
-        "Software and AI engineering activities documented separately from academic research.",
+        "Ongoing Python automation, custom Odoo ERP modules, PostgreSQL workflows, Dockerized APIs, Redis, Linux, and AWS EC2/S3 work.",
     },
     {
       period: "Independent",
@@ -60,21 +82,42 @@ export const cvContent = {
       title: "CO₂ FieldLab: A Finite-Element Diffusion Simulator",
       detail: "Experimental computational-science prototype · 2026",
     },
+    {
+      title: "DocuGuard AI",
+      detail:
+        "Technical project · multilingual OCR, embeddings, hybrid search, and retrieval-augmented LLM workflows.",
+    },
+    {
+      title: "FinRisk Sentinel",
+      detail:
+        "Technical project · financial time-series analysis, statistical risk indicators, and anomaly monitoring.",
+    },
   ],
   skills: [
-    { label: "Languages", values: "Python, SQL, Java, TypeScript" },
+    { label: "Programming", values: "Python, R, SQL, Java, C/C++" },
     {
-      label: "Machine learning",
-      values: "PyTorch, scikit-learn, Pandas, NumPy",
-    },
-    {
-      label: "AI systems",
+      label: "Data analysis",
       values:
-        "LangChain, LangGraph, retrieval-augmented generation, embeddings",
+        "Pandas, NumPy, SciPy, exploratory analysis, cleaning, feature engineering",
     },
     {
-      label: "Engineering",
-      values: "FastAPI, REST, PostgreSQL, Redis, Docker, Linux, AWS",
+      label: "Statistics and machine learning",
+      values:
+        "Regression, time-series analysis, multivariate analysis, statistical modelling, scikit-learn, Random Forest, XGBoost, clustering, anomaly detection",
+    },
+    {
+      label: "Deep learning and scientific methods",
+      values:
+        "PyTorch, MLPs, GNNs, numerical computing, baseline comparisons, controlled experimentation, reproducibility",
+    },
+    {
+      label: "Data engineering",
+      values: "PostgreSQL, Redis, Kafka, Spark, Power BI",
+    },
+    {
+      label: "Development tools",
+      values:
+        "Linux, Git/GitHub, FastAPI, REST APIs, Docker, AWS EC2/S3, LangChain, LangGraph",
     },
   ],
   teaching: "Online mathematics instruction and online guitar instruction.",
