@@ -10,7 +10,7 @@ export const aboutContent = {
   photograph: {
     path: "/figures/aymane-portrait.jpg",
     alt: "Portrait of Aymane Chellak",
-    available: false,
+    available: true,
   },
   academicJourney: [
     {

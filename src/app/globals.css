@@ -383,6 +383,13 @@ a:focus-visible {
   align-self: end;
   margin: 0;
 }
+.about-photo__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  background: #ededeb;
+}
 .about-photo__placeholder {
   display: flex;
   aspect-ratio: 4 / 5;
