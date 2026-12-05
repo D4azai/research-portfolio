@@ -2778,3 +2778,46 @@ body {
     gap: 16px;
   }
 }
+
+.experience-record__heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.experience-logo {
+  position: relative;
+  display: block;
+  flex: 0 0 84px;
+  width: 84px;
+  height: 52px;
+  margin-top: 1px;
+}
+
+.experience-logo__image {
+  object-fit: contain;
+  object-position: left center;
+  filter: grayscale(1) contrast(1.05);
+}
+
+.academic-record__detail,
+.academic-timeline__description {
+  margin-left: 100px;
+}
+
+@media (max-width: 760px) {
+  .experience-record__heading {
+    gap: 12px;
+  }
+
+  .experience-logo {
+    flex-basis: 64px;
+    width: 64px;
+    height: 44px;
+  }
+
+  .academic-record__detail,
+  .academic-timeline__description {
+    margin-left: 0;
+  }
+}

@@ -1,8 +1,11 @@
+import { ExperienceLogo } from "@/components/experience-logo";
+
 type AcademicTimelineEntry = {
   period: string;
   title: string;
   institution: string;
   description: string;
+  logo?: string;
 };
 
 type AcademicTimelineProps = {
@@ -19,10 +22,15 @@ export function AcademicTimeline({ entries }: AcademicTimelineProps) {
         >
           <p className="academic-timeline__period">{entry.period}</p>
           <div>
-            <h3 className="academic-timeline__title">{entry.title}</h3>
-            <p className="academic-timeline__institution">
-              {entry.institution}
-            </p>
+            <div className="experience-record__heading">
+              <ExperienceLogo src={entry.logo} />
+              <div>
+                <h3 className="academic-timeline__title">{entry.title}</h3>
+                <p className="academic-timeline__institution">
+                  {entry.institution}
+                </p>
+              </div>
+            </div>
             <p className="academic-timeline__description">
               {entry.description}
             </p>

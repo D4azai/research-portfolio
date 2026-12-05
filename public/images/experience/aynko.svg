@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 40" role="img" aria-labelledby="title">
+  <title id="title">AYNKO</title>
+  <path fill="#111" d="m5 33 13-26h5l13 26h-8l-7-16-8 16H5Zm12-4h8l-4-8-4 8Z"/>
+  <text x="43" y="27" fill="#111" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="800" letter-spacing="3">AYNKO</text>
+  <circle cx="128" cy="11" r="3" fill="#111"/>
+</svg>

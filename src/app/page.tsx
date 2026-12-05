@@ -1,5 +1,6 @@
 import { AcademicLinks } from "@/components/academic-links";
 import { AcademicTimeline } from "@/components/academic-timeline";
+import { ExperienceLogo } from "@/components/experience-logo";
 import { PortraitPlaceholder } from "@/components/portrait-placeholder";
 import { ProjectPreview } from "@/components/project-preview";
 import { SectionHeading } from "@/components/section-heading";
@@ -106,17 +107,22 @@ export default function HomePage() {
           <div className="home-professional-record">
             <p className="section-heading__index">Professional experience</p>
             <div className="academic-record-list">
-              {cvContent.technicalExperience.slice(0, 3).map((record) => (
+              {cvContent.technicalExperience.map((record) => (
                 <article
                   className="academic-record"
                   key={`${record.period}-${record.title}`}
                 >
                   <p className="academic-record__period">{record.period}</p>
                   <div>
-                    <h3>{record.title}</h3>
-                    <p className="academic-record__institution">
-                      {record.institution}
-                    </p>
+                    <div className="experience-record__heading">
+                      <ExperienceLogo src={record.logo} />
+                      <div>
+                        <h3>{record.title}</h3>
+                        <p className="academic-record__institution">
+                          {record.institution}
+                        </p>
+                      </div>
+                    </div>
                     <p className="academic-record__detail">{record.detail}</p>
                   </div>
                 </article>

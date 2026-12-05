@@ -36,6 +36,7 @@ export const aboutContent = {
       institution: "1337 Coding School — UM6P, Rabat, Morocco",
       description:
         "Project-based training in C, Unix/Linux, algorithms, debugging, peer review, version control, and testing.",
+      logo: "/images/experience/1337-coding-school.png",
     },
     {
       period: "2022–2023",

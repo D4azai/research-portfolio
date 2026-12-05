@@ -24,6 +24,7 @@ export const cvContent = {
       institution: "1337 Coding School — UM6P, Rabat, Morocco",
       detail:
         "Project-based training in C, Unix/Linux, algorithms, and debugging.",
+      logo: "/images/experience/1337-coding-school.png",
     },
     {
       period: "2022–2023",
@@ -51,6 +52,7 @@ export const cvContent = {
       institution: "Maroc Affiliate Network, Morocco",
       detail:
         "Python/FastAPI recommendation microservice, KPI dashboards, and PostgreSQL, Redis, and Docker data workflows.",
+      logo: "/images/experience/maroc-affiliate.png",
     },
     {
       period: "2025",
@@ -58,6 +60,7 @@ export const cvContent = {
       institution: "Leyton, Morocco",
       detail:
         "Content-based, collaborative, popularity-based, and hybrid recommendation models, with Kafka, FastAPI, and Elasticsearch workflows.",
+      logo: "/images/experience/leyton.svg",
     },
     {
       period: "2025",
@@ -65,6 +68,7 @@ export const cvContent = {
       institution: "ALTEN, Morocco",
       detail:
         "Automotive sensor time-series processing, Kalman filtering, statistical signal analysis, classification, and anomaly detection.",
+      logo: "/images/experience/alten.svg",
     },
     {
       period: "Independent",
@@ -72,6 +76,7 @@ export const cvContent = {
       institution: "Independent work",
       detail:
         "Ongoing Python automation, custom Odoo ERP modules, PostgreSQL workflows, Dockerized APIs, Redis, Linux, and AWS EC2/S3 work.",
+      logo: "/images/experience/aynko.svg",
     },
     {
       period: "Independent",
@@ -79,6 +84,7 @@ export const cvContent = {
       institution: "Independent software studio",
       detail:
         "A separate commercial and software activity. See the verified studio link in the site configuration.",
+      logo: "/images/experience/aynko.svg",
     },
   ],
   selectedProjects: [
