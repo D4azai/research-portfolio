@@ -15,7 +15,7 @@ export default function HomePage() {
       <section className="hero" aria-labelledby="hero-title">
         <div>
           <div className="hero__meta">
-            <p className="hero__eyebrow">Personal portfolio / 2026</p>
+            <p className="hero__eyebrow">Personal portfolio</p>
             <AcademicLinks />
           </div>
           <h1 id="hero-title" className="hero__title">
