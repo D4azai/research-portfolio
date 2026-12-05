@@ -14,7 +14,10 @@ export default function HomePage() {
     <div className="home-shell">
       <section className="hero" aria-labelledby="hero-title">
         <div>
-          <p className="hero__eyebrow">Personal portfolio / 2026</p>
+          <div className="hero__meta">
+            <p className="hero__eyebrow">Personal portfolio / 2026</p>
+            <AcademicLinks />
+          </div>
           <h1 id="hero-title" className="hero__title">
             Aymane
             <br />
@@ -34,8 +37,6 @@ export default function HomePage() {
           </p>
         </div>
       </section>
-
-      <AcademicLinks />
 
       <section className="home-section" aria-labelledby="interests-title">
         <SectionHeading

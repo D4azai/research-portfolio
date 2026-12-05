@@ -2652,8 +2652,7 @@ body {
   display: flex;
   align-items: center;
   gap: 18px;
-  border-bottom: 1px solid var(--line);
-  padding: 14px 0;
+  padding: 0;
 }
 
 .profile-links__social {
@@ -2742,6 +2741,23 @@ body {
   text-decoration-color: var(--ink);
 }
 
+.hero__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 18px;
+}
+
+.hero__meta .hero__eyebrow {
+  margin: 0;
+}
+
+.hero__meta .profile-links {
+  flex: 0 0 auto;
+}
+
 @media (max-width: 760px) {
   .profile-links {
     gap: 14px;
@@ -2754,5 +2770,11 @@ body {
   .home-contact {
     padding-top: 58px;
     padding-bottom: 62px;
+  }
+
+  .hero__meta {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
   }
 }
